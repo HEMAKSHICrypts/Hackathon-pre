@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+/* Reset inside the extension to avoid Gmail interference */
+#phishing-detector-extension {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 420px;
+    height: 100vh;
+    
+    /* Glassmorphism Effect */
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-left: 1px solid rgba(255, 255, 255, 0.5);
+    
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+    z-index: 2147483647 !important; /* Max z-index to stay on top of Gmail */
+    
+    /* Smooth Transform Animation */
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+}
+
+#phishing-detector-extension.open {
+    transform: translateX(0);
+}
+
+/* Toggle Button with floating modern look */
+#phishing-detector-extension #phishing-toggle-btn {
+    position: absolute;
+    left: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    
+    /* Gradient & Glass effect for button */
+    background: linear-gradient(135deg, #007aff, #005ce6);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-right: none;
+    border-radius: 16px 0 0 16px;
+    cursor: pointer;
+    box-shadow: -4px 4px 15px rgba(0, 122, 255, 0.3);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    z-index: 2147483647 !important;
+    transition: all 0.3s ease;
+}
+
+#phishing-toggle-btn:hover {
+    background: linear-gradient(135deg, #005ce6, #0047b3);
+    box-shadow: -6px 6px 20px rgba(0, 122, 255, 0.4);
+    left: -75px; /* slight pop out on hover */
+    width: 65px;
+}
+
+/* Extension Content Styles */
+#phishing-detector-extension .container {
+    padding: 30px 25px;
+    overflow-y: auto;
+    height: 100%;
+}
+
+#phishing-detector-extension header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#phishing-detector-extension h1 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    margin-top: 0;
+    background: linear-gradient(135deg, #1a1a1a, #4a4a4a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#phishing-detector-extension .subtitle {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+#phishing-detector-extension .input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#phishing-detector-extension label {
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+}
+
+#phishing-detector-extension textarea {
+    width: 100%;
+    height: 140px;
+    padding: 15px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px solid rgba(0, 122, 255, 0.2);
+    border-radius: 12px;
+    resize: vertical;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+#phishing-detector-extension textarea:focus {
+    outline: none;
+    border-color: #007aff;
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+}
+
+#phishing-detector-extension button {
+    padding: 14px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+}
+
+#phishing-detector-extension button:active {
+    transform: scale(0.98);
+}
+
+#phishing-detector-extension button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#phishing-detector-extension .primary-btn {
+    background: linear-gradient(135deg, #007aff, #005ce6);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+}
+
+#phishing-detector-extension .primary-btn:hover {
+    box-shadow: 0 6px 16px rgba(0, 122, 255, 0.4);
+    opacity: 0.95;
+}
+
+#phishing-detector-extension .secondary-btn {
+    background: white;
+    color: #1a1a1a;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+#phishing-detector-extension .secondary-btn:hover {
+    background: #f8f9fa;
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+#phishing-detector-extension .danger-btn {
+    background: linear-gradient(135deg, #ff3b30, #e62e25);
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 59, 48, 0.3);
+}
+
+#phishing-detector-extension .danger-btn:hover {
+    box-shadow: 0 6px 16px rgba(255, 59, 48, 0.4);
+}
+
+#phishing-detector-extension .hidden {
+    display: none !important;
+}
+
+/* Banners & Cards */
+#phishing-detector-extension .warning-banner, 
+#phishing-detector-extension .safe-banner, 
+#phishing-detector-extension .reassurance-screen, 
+#phishing-detector-extension .error-banner {
+    padding: 20px;
+    border-radius: 16px;
+    margin-top: 20px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+#phishing-detector-extension .warning-banner {
+    background: linear-gradient(145deg, #fff0f0, #ffe6e6);
+    border: 2px solid #ff3b30;
+}
+
+#phishing-detector-extension .warning-title {
+    color: #d9261c;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    margin-top: 0;
+}
+
+#phishing-detector-extension .english-title {
+    font-size: 16px;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+#phishing-detector-extension .warning-reason {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 59, 48, 0.2);
+}
+
+#phishing-detector-extension .safe-banner {
+    background: linear-gradient(145deg, #f0fff4, #e6ffe6);
+    border: 2px solid #34c759;
+    color: #248a3d;
+}
+
+#phishing-detector-extension .safe-banner h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+#phishing-detector-extension .reassurance-screen {
+    background: linear-gradient(145deg, #f0f7ff, #e6f2ff);
+    border: 2px solid #007aff;
+}
+
+#phishing-detector-extension .reassurance-screen h2 {
+    color: #007aff;
+    font-size: 22px;
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+/* Animations */
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 122, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0); }
+}
+
+#phishing-detector-extension #loadingIndicator {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 20px 0;
+    color: #007aff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+#phishing-detector-extension #loadingIndicator::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border: 3px solid #007aff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "AI Phishing Detector for Seniors (Gmail Slider)",
+  "version": "1.0",
+  "description": "A slide-out panel to check if an email in Gmail is safe or a scam.",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*", "http://localhost/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
